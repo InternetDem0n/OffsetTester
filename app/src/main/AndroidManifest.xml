@@ -7,9 +7,10 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:name="uk.lgl.OffsetTesterApplication"
         android:allowBackup="false"
         android:icon="@drawable/logo"
-        android:label="Nepmods Tester V3"
+        android:label="OffsetTester"
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true">
         <activity
