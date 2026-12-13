@@ -17,6 +17,9 @@ import uk.lgl.modmenu.FloatingModMenuService;
 import Nepmods.Tester.R;
 
 public class MainActivity extends Activity {
+    static {
+        System.loadLibrary("MyLibName");
+    }
     private TextView status;
     private static final int OVERLAY_REQUEST = 4102;
 
