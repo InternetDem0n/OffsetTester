@@ -67,7 +67,6 @@ import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.widget.RelativeLayout.ALIGN_PARENT_LEFT;
 import static android.widget.RelativeLayout.ALIGN_PARENT_RIGHT;
-import static uk.lgl.MainActivity.cacheDir;
 import org.xml.sax.ErrorHandler;
 import java.io.IOException;
 import java.io.InputStream;
@@ -168,7 +167,7 @@ public class Menu {
         gdMenuBody.setColor(Color.parseColor("#d500f9"));
         gdMenuBody.setStroke(10, Color.parseColor("#9c26b0")); //Set border
        //mExpanded.setBackground(gdMenuBody); //Apply GradientDrawable to it
-        mExpanded.setBackground(Drawable.createFromPath(cacheDir + "img.png"));
+        mExpanded.setBackground(Drawable.createFromPath(new File(getContext.getCacheDir(), "img.png").getAbsolutePath()));
         //********** The icon to open mod menu **********
         startimage = new ImageView(context);
         startimage.setLayoutParams(new RelativeLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT));
