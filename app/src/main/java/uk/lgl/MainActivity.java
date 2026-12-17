@@ -14,7 +14,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 import uk.lgl.modmenu.FloatingModMenuService;
-import Nepmods.Tester.R;
+import uk.lgl.R;
 
 public class MainActivity extends Activity {
     static {
