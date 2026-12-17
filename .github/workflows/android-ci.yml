@@ -22,15 +22,21 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      # Current Android command-line tools require JDK 17 or newer.
+      # Android command-line tools require JDK 17+.
       - name: Set up JDK 17 for Android SDK tools
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
+      # Do not request the obsolete SDK package named "tools".
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android platform and build tools
+        run: sdkmanager "platforms;android-28" "build-tools;28.0.3" "platform-tools"
 
       - name: Install project NDK
         uses: nttld/setup-ndk@v1
@@ -38,7 +44,7 @@ jobs:
           ndk-version: 21.0.6113669
           link-to-sdk: true
 
-      # This legacy project uses AGP 7.1.0 / Gradle 7.2; build with JDK 11.
+      # AGP 7.1.0 / Gradle 7.2 is built with JDK 11.
       - name: Set up JDK 11 for Gradle
         uses: actions/setup-java@v5
         with:
